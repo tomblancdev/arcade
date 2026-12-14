@@ -144,7 +144,10 @@ resource "proxmox_virtual_environment_vm" "appliance" {
   # be applied by accident. Same for `import_from`: it names a downloaded image
   # the disk stops resembling the moment the guest boots. Only the OS disk is
   # pinned — a change to the SEAT disk is a real change and must show in a plan.
+  # And `hook_script_file_id`: only root@pam may set a hookscript, so a host that
+  # hangs one on this guest does it outside tofu — a plan that reads it back must
+  # not offer to take it off.
   lifecycle {
-    ignore_changes = [started, disk[0]]
+    ignore_changes = [started, disk[0], hook_script_file_id]
   }
 }
